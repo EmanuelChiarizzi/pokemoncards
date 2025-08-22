@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>SPA Busca & Favoritos</title>
+    <style>
+        body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background: #f9f9f9;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+button {
+  padding: 8px 12px;
+  margin-left: 5px;
+  border: none;
+  border-radius: 6px;
+  background: #3b82f6;
+  color: white;
+  cursor: pointer;
+}
+button:hover {
+  background: #2563eb;
+}
+.hidden {
+  display: none;
+}
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  padding: 10px;
+  width: 150px;
+  text-align: center;
+}
+.card img {
+  width: 100px;
+  height: 100px;
+}
+
+    </style>
+</head>
+<body>
+  <header>
+    <h1>SPA Busca & Favoritos</h1>
+    <nav>
+      <button onclick="showPage('search')">Buscar</button>
+      <button onclick="showPage('favorites')">Favoritos</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="search" class="page">
+      <input type="text" id="query" placeholder="Digite o nome do Pokémon">
+      <button onclick="searchPokemon()">Buscar</button>
+      <p id="feedback"></p>
+      <div id="results" class="cards"></div>
+    </section>
+
+    <section id="favorites" class="page hidden">
+      <h2>Meus Favoritos</h2>
+      <div id="fav-list" class="cards"></div>
+      <h3>Top Tags dos Favoritos</h3>
+      <ul id="top-tags"></ul>
+    </section>
+  </main>
+
+  <script src="spa.js"></script>
+</body>
+</html>
